@@ -1,5 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./v2.css";
+import "./v2-extra.css";
 import VisitTracker from "@/components/track/Tracker";
 import Script from "next/script";
 import PageLayout from "@/page-layout";
@@ -73,6 +75,14 @@ const websiteJsonLd = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
@@ -103,7 +113,7 @@ export default function RootLayout({ children }) {
         </Script>
 
         <VisitTracker />
-        {/* PageLayout renders the Navbar (hidden on /admin) — it was
+        {/* PageLayout renders the site header (hidden on /admin) — it was
             previously rendered here too, duplicating the nav in the HTML. */}
         <PageLayout>{children}</PageLayout>
       </body>

@@ -7,6 +7,16 @@ import Footer from "@/components/home/Footer";
 import Link from "next/link";
 import { SITE_URL, AREA_SERVED, EXPERTISE_PAGES } from "@/lib/site";
 import { SERVICE_SEO, SERVICE_RELATED } from "@/lib/seo-overrides";
+import Html from "@/components/v2/Html";
+import { SERVICES, SLUG_SVC, serviceDetail } from "@/lib/v2/site";
+
+// Services in the Dec 2026 design are code-managed (lib/v2/site.js) and
+// keep the existing CMS slugs (see SVC_SLUG). Any other slug still
+// renders from the CMS, so no old URL breaks.
+function v2Service(slug) {
+  const id = SLUG_SVC[slug];
+  return id ? SERVICES.find((s) => s.id === id) : null;
+}
 
 export const dynamic = "force-dynamic";
 
@@ -41,6 +51,20 @@ async function getServiceBySlug(slug) {
 
 export async function generateMetadata({ params }) {
   const { service: slug } = await params;
+  const v2 = v2Service(slug);
+  if (v2) {
+    const seo = SERVICE_SEO[slug];
+    const url = `${SITE_URL}/services/${slug}`;
+    const title = seo?.title ?? `${v2.name} for Agrochemical Companies | GreyArc`;
+    const description = seo?.description ?? v2.tagline;
+    return {
+      title: { absolute: title },
+      description,
+      alternates: { canonical: url },
+      openGraph: { type: "website", title, description, url },
+      twitter: { card: "summary_large_image", title, description },
+    };
+  }
   const service = await getServiceBySlug(slug);
 
   if (!service) {
@@ -77,6 +101,39 @@ export async function generateMetadata({ params }) {
 
 export default async function ServiceDetail({ params }) {
   const { service: slug } = await params;
+  const v2 = v2Service(slug);
+  if (v2) {
+    const url = `${SITE_URL}/services/${slug}`;
+    const jsonLd = [
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: v2.name,
+        description: v2.tagline,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: AREA_SERVED,
+        serviceType: "Agrochemical operations consulting",
+        url,
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
+          { "@type": "ListItem", position: 3, name: v2.plain, item: url },
+        ],
+      },
+    ];
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <ViewTracker slug={slug} />
+        <Html html={serviceDetail(v2.id)} />
+        <Footer />
+      </>
+    );
+  }
   const service = await getServiceBySlug(slug);
 
   if (!service) {

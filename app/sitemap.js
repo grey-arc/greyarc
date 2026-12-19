@@ -1,6 +1,7 @@
 import connectDB from "@/lib/mongoose";
 import Blog from "@/app/models/Blog";
 import { SITE_URL, EXPERTISE_PAGES, MARKET_PAGES, GUIDE_PAGES } from "@/lib/site";
+import { SITUATIONS, CASES, SVC_SLUG } from "@/lib/v2/site";
 
 // Content here comes from the CMS (MongoDB), which changes independently
 // of code deploys. Force this to run at request time rather than build
@@ -24,8 +25,15 @@ export default async function sitemap() {
     // app/success-stories, app/credentials, app/contact.
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/success-stories`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE_URL}/credentials`, changeFrequency: "monthly", priority: 0.5 },
+    // /credentials now 301s to /about (Dec 2026 redesign).
     { url: `${SITE_URL}/contact`, changeFrequency: "monthly", priority: 0.5 },
+    // Dec 2026 redesign pages.
+    { url: `${SITE_URL}/situations`, changeFrequency: "monthly", priority: 0.7 },
+    ...SITUATIONS.map((s) => ({ url: `${SITE_URL}/situations/${s.id}`, changeFrequency: "monthly", priority: 0.6 })),
+    ...CASES.map((c) => ({ url: `${SITE_URL}/success-stories/${c.id}`, changeFrequency: "monthly", priority: 0.6 })),
+    { url: `${SITE_URL}/how-we-work`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/field-guides`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/careers`, changeFrequency: "monthly", priority: 0.4 },
     // Code-managed keyword landing pages (Sep 2026 visibility push).
     ...EXPERTISE_PAGES.map((p) => ({
       url: `${SITE_URL}${p.href}`,
@@ -53,6 +61,13 @@ export default async function sitemap() {
     "slug updatedAt"
   ).lean();
 
+  // Services from the redesign reuse CMS slugs where they exist; add the
+  // new ones (procurement, investor readiness, stock clearance) too.
+  const cmsSlugs = new Set(services.map((s) => s.slug));
+  const newServiceRoutes = Object.values(SVC_SLUG)
+    .filter((slug) => !cmsSlugs.has(slug))
+    .map((slug) => ({ url: `${SITE_URL}/services/${slug}`, changeFrequency: "monthly", priority: 0.8 }));
+
   const serviceRoutes = services.map((service) => ({
     url: `${SITE_URL}/services/${service.slug}`,
     lastModified: service.updatedAt,
@@ -73,5 +88,5 @@ export default async function sitemap() {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...newServiceRoutes, ...blogRoutes];
 }

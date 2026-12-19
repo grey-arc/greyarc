@@ -16,6 +16,11 @@ Key facts:
 - [Agrochemical forecast accuracy improvement](https://www.greyarc.co/agrochemical-forecast-accuracy)
 - [Agrochemical warehousing solutions and depot consulting](https://www.greyarc.co/agrochemical-warehousing-consulting)
 - [All services](https://www.greyarc.co/services)
+- [S&OP and demand planning](https://www.greyarc.co/services/sop-demand-forecasting)
+- [Stock, depots and delivery](https://www.greyarc.co/services/inventory)
+- [Stock clearance and liquidation](https://www.greyarc.co/services/stock-clearance)
+- [ERP and planning systems](https://www.greyarc.co/services/erp)
+- [PE and IPO operational readiness](https://www.greyarc.co/services/investor-readiness)
 
 ## Guides
 - [The agrochemical supply chain: how it works and how to improve it](https://www.greyarc.co/agrochemical-supply-chain)
@@ -28,5 +33,8 @@ Key facts:
 ## Company
 - [About the team](https://www.greyarc.co/about)
 - [Success stories](https://www.greyarc.co/success-stories)
-- [Credentials](https://www.greyarc.co/credentials)
+- [How we work](https://www.greyarc.co/how-we-work)
+- [Where clients start](https://www.greyarc.co/situations)
+- [Field guides](https://www.greyarc.co/field-guides)
+- [Careers](https://www.greyarc.co/careers)
 - [Blog](https://www.greyarc.co/blogs)

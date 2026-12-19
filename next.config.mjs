@@ -9,6 +9,10 @@ const nextConfig = {
   // Google. Matching every user agent makes all requests get blocking
   // metadata in <head>.
   htmlLimitedBots: /.*/,
+  // Dec 2026 redesign: credentials now live on /about (the team page).
+  async redirects() {
+    return [{ source: "/credentials", destination: "/about", statusCode: 301 }];
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },
