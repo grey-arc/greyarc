@@ -20,8 +20,8 @@ export default function Footer() {
               <span className="word">GreyArc Consulting</span>
             </div>
             <p style={{ marginTop: 8, maxWidth: "38ch" }}>
-              Operations consulting for crop protection and chemical companies. We find the problems that growth
-              leaves behind, and fix them with your team.
+              Operations consulting for crop protection and chemical companies. We find what growth leaves behind
+              and fix it with your team.
             </p>
             <p className="tagline">
               We&apos;ve run it. <span>Now we fix it.</span>
