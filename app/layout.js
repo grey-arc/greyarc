@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_DESCRIPTION =
-  "Specialist agrochemical and crop protection consultants for manufacturers and traders in India: supply chain, S&OP, warehousing, manufacturing, toll sourcing, export and sales operations.";
+  "Agrochemical consulting firm for crop protection companies in India and export markets: supply chain, S&OP and demand planning, inventory and depots, stock clearance, manufacturing, procurement, ERP and distributor credit.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -34,6 +34,7 @@ export const metadata = {
     title: "GreyArc | Crop Protection & Agrochemical Consulting",
     description: SITE_DESCRIPTION,
     url: SITE_URL,
+    images: [{ url: `${SITE_URL}/images/logo.png`, alt: "GreyArc agrochemical consultants" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -50,7 +51,10 @@ const organizationJsonLd = {
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}/#organization`,
   name: ORG.name,
-  alternateName: "GreyArc",
+  alternateName: ["GreyArc", "GreyArc Consulting India", "GreyArc agrochemical consultants"],
+  slogan: "We free up the cash stuck between your plant and the farmer.",
+  founder: { "@type": "Person", name: "Roshan R.", jobTitle: "Founder & CEO", sameAs: ["https://in.linkedin.com/in/roshan-ramakrishnan-71a17515a"] },
+  audience: { "@type": "BusinessAudience", audienceType: "Agrochemical and crop protection manufacturers, formulators and marketers (₹500–2,000 Cr revenue)" },
   legalName: ORG.legalName,
   url: SITE_URL,
   logo: `${SITE_URL}/images/logo.png`,
