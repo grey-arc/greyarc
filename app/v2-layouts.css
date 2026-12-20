@@ -60,7 +60,7 @@
 .v2 .rail::-webkit-scrollbar{display:none}
 .v2 .rail > *{flex:0 0 84%; max-width:84%; scroll-snap-align:start; min-width:0}
 .v2 .rail > [hidden]{display:none !important}
-.v2 .pillars.rail > *,.v2 .team.rail > *{flex-basis:80%}
+.v2 .pillars.rail > *,.v2 .team.rail > *,.v2 .stops.rail > *{flex-basis:80%}
 .v2 .rail-ctl{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:12px}
 .v2 .rail-ctl button{width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:#fff; color:var(--blue); font-size:22px; line-height:1; cursor:pointer}
 .v2 .rail-ctl .rc{font:500 13px var(--mono); color:var(--ink-2); min-width:54px; text-align:center}
@@ -85,3 +85,10 @@
 
 
 html.sheet-open{overflow:hidden}
+/* Services panel: anchor to the header row, not the narrow menu item */
+@media (min-width:1024px){
+.v2 .nav{position:relative}
+.v2 .has-mega{position:static}
+.v2 .mega{left:0; right:0; transform:none; padding-top:6px}
+.v2 .mega-in{grid-template-columns:repeat(3,minmax(0,1fr)) 240px; width:100%}
+}

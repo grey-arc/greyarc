@@ -21,3 +21,23 @@
 .v2 .p-li{color:inherit; text-decoration:none; display:inline-flex; align-items:center; gap:8px}
 .v2 .p-li svg{color:#0A66C2; flex:none}
 .v2 .p-li:hover{text-decoration:underline; text-underline-offset:3px}
+.v2 .hero-what{list-style:none; padding:0; margin:26px 0 0; display:grid; gap:10px; max-width:560px}
+.v2 .hero-what li{display:grid; grid-template-columns:118px 1fr; gap:14px; align-items:baseline; padding:12px 16px; border:1px solid var(--line); border-radius:14px; background:#fff}
+.v2 .hero-what b{font-family:var(--display); font-weight:700; font-size:15px; color:var(--orange-ink)}
+.v2 .hero-what span{font-size:15.5px; color:var(--blue-ink); line-height:1.4}
+@media (max-width:520px){.v2 .hero-what li{grid-template-columns:1fr; gap:2px}
+}
+.v2 .stops{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin:4px 0 36px}
+.v2 .stop{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:10px}
+.v2 .stop-n{font-family:var(--display); font-weight:700; font-size:17px; color:var(--blue-ink); display:flex; gap:10px; align-items:baseline}
+.v2 .stop-n span{font-family:var(--mono); font-size:12px; color:var(--orange-ink); letter-spacing:.06em}
+.v2 .stop-bad{font-size:14.5px; color:var(--ink-2); line-height:1.45; flex:1}
+.v2 .stop ul{list-style:none; padding:0; margin:0; display:grid; gap:4px; border-top:1px solid var(--line); padding-top:10px}
+.v2 .stop a{display:flex; justify-content:space-between; gap:8px; font-size:14px; font-weight:600; color:var(--blue); text-decoration:none; padding:3px 0}
+.v2 .stop a:hover{color:var(--orange-ink)}
+@media (max-width:1180px){.v2 .stops{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:980px){.v2 .stops{grid-template-columns:1fr 1fr}
+}
+
+

@@ -1,7 +1,7 @@
 // Swipeable card rows on phones: each row becomes a snap scroller with
 // Previous/Next buttons, a counter and arrow-key support. Desktop CSS
 // hides the controls and keeps the grids.
-const RAILS = ".pains,.doors,.cases,.offers,.pillars,.team,.articles";
+const RAILS = ".pains,.doors,.cases,.offers,.pillars,.team,.articles,.stops";
 
 export function bindRails(root = document) {
   root.querySelectorAll(RAILS).forEach((r) => {
