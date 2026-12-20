@@ -18,3 +18,6 @@
 .v2 .rel-links span{display:block; font-size:14px; color:var(--ink-2); font-weight:400}
 /* older CMS-rendered pages (blog, CMS services, legal) inside the new shell */
 .v2 .cms-body{padding-block:clamp(40px,6vw,72px)}
+.v2 .p-li{color:inherit; text-decoration:none; display:inline-flex; align-items:center; gap:8px}
+.v2 .p-li svg{color:#0A66C2; flex:none}
+.v2 .p-li:hover{text-decoration:underline; text-underline-offset:3px}
