@@ -11,7 +11,8 @@ const nextConfig = {
   htmlLimitedBots: /.*/,
   // Dec 2026 redesign: credentials now live on /about (the team page).
   async redirects() {
-    return [{ source: "/credentials", destination: "/about", statusCode: 301 }];
+    return [{ source: "/success-stories/twin", destination: "/success-stories", statusCode: 301 },
+      { source: "/credentials", destination: "/about", statusCode: 301 }];
   },
   eslint: {
     ignoreDuringBuilds: true,
