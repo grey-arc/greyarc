@@ -41,8 +41,11 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [sheet, setSheet] = useState(false);
+  const [megaShut, setMegaShut] = useState(false);
 
   useEffect(() => { setOpen(false); setSheet(false); }, [pathname]);
+  // Close the Services panel once a service is picked; it opens again on the next hover.
+  const shutMega = () => { setMegaShut(true); if (typeof document !== "undefined") document.activeElement?.blur?.(); };
   useEffect(() => {
     document.getElementById("v2root")?.classList.toggle("menu-open", open);
   }, [open]);
@@ -77,8 +80,10 @@ export default function SiteHeader() {
           </button>
           <ul className={`links${open ? " open" : ""}`} id="navLinks">
             {LINKS.map((l) => (
-              <li key={l.href} className={l.mega ? "has-mega" : undefined}>
-                <Link href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</Link>
+              <li key={l.href} className={l.mega ? `has-mega${megaShut ? " shut" : ""}` : undefined}
+                onMouseLeave={l.mega ? () => setMegaShut(false) : undefined}
+                onKeyDown={l.mega ? (e) => { if (e.key === "Escape") shutMega(); } : undefined}>
+                <Link href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined} onClick={l.mega ? shutMega : undefined} aria-haspopup={l.mega ? "true" : undefined}>{l.label}</Link>
                 {l.mega && (
                   <div className="mega">
                     <div className="mega-in">
@@ -86,7 +91,7 @@ export default function SiteHeader() {
                         <div key={p.id}>
                           <p className="mega-h">{p.name}</p>
                           {SERVICES.filter((s) => s.pillar === p.id).map((s) => (
-                            <Link key={s.id} href={svcHref(s)}>
+                            <Link key={s.id} href={svcHref(s)} onClick={shutMega}>
                               <b>{s.plain}</b>
                               <span>{s.name}</span>
                             </Link>
@@ -95,8 +100,8 @@ export default function SiteHeader() {
                       ))}
                       <div className="mega-cta">
                         <p>Not sure which one?</p>
-                        <Link className="btn btn-accent" href="/situations">Start from your situation</Link>
-                        <Link className="all" href="/services">All services →</Link>
+                        <Link className="btn btn-accent" href="/situations" onClick={shutMega}>Start from your situation</Link>
+                        <Link className="all" href="/services" onClick={shutMega}>All services →</Link>
                       </div>
                     </div>
                   </div>
