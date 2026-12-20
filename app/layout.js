@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./v2.css";
 import "./v2-extra.css";
+import "./v2-layouts.css";
 import VisitTracker from "@/components/track/Tracker";
 import Script from "next/script";
 import PageLayout from "@/page-layout";
