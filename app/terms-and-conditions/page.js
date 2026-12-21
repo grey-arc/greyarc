@@ -3,7 +3,7 @@ import Footer from "@/components/home/Footer";
 export const metadata = {
   title: "Terms & Conditions",
   description:
-    "Terms and conditions governing the use of GreyArc Consulting's (Vanrao Distributors LLP) website, www.greyarc.co, under Indian law.",
+    "Terms and conditions governing the use of GreyArc Consulting's (GreyArc Ventures LLP) website, www.greyarc.co, under Indian law.",
   alternates: { canonical: "https://www.greyarc.co/terms-and-conditions" },
 };
 
@@ -24,7 +24,7 @@ export default function TermsAndConditionsPage() {
           <p>
             These Terms &amp; Conditions (&ldquo;Terms&rdquo;) govern access
             to and use of www.greyarc.co (the &ldquo;Site&rdquo;), operated
-            by Vanrao Distributors LLP, trading as GreyArc Consulting
+            by GreyArc Ventures LLP, trading as GreyArc Consulting
             (&ldquo;GreyArc&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or
             &ldquo;our&rdquo;), LLPIN ACE-3527, registered office at C 202,
             Block C, Vasundhara Apartment, Smt. Gladys Alvares Road,

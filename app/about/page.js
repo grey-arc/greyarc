@@ -26,6 +26,7 @@ const peopleJsonLd = {
     description: t.bio,
     image: PHOTO[t.i],
     worksFor: { "@id": `${SITE_URL}/#organization` },
+    ...(t.cos ? { alumniOf: t.cos.filter((c) => c !== "Repairs24").map((c) => ({ "@type": "Organization", name: c })) } : {}),
     ...(t.li ? { sameAs: [t.li] } : {}),
   })),
 };

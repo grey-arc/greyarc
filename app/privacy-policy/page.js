@@ -3,7 +3,7 @@ import Footer from "@/components/home/Footer";
 export const metadata = {
   title: "Privacy Policy",
   description:
-    "GreyArc Consulting's privacy policy, describing how Vanrao Distributors LLP collects, uses, and protects personal data in compliance with India's Digital Personal Data Protection Act, 2023.",
+    "GreyArc Consulting's privacy policy, describing how GreyArc Ventures LLP collects, uses, and protects personal data in compliance with India's Digital Personal Data Protection Act, 2023.",
   alternates: { canonical: "https://www.greyarc.co/privacy-policy" },
 };
 
@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="prose prose-lg max-w-none text-gray-700 prose-headings:text-gray-900 prose-a:text-blue-700">
           <p>
-            This Privacy Policy describes how Vanrao Distributors LLP, trading
+            This Privacy Policy describes how GreyArc Ventures LLP, trading
             as GreyArc Consulting (&ldquo;GreyArc&rdquo;, &ldquo;we&rdquo;,
             &ldquo;us&rdquo;, or &ldquo;our&rdquo;), collects, uses, discloses,
             and protects personal data of visitors to www.greyarc.co (the
@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
             <tbody>
               <tr>
                 <td>Legal Name</td>
-                <td>Vanrao Distributors LLP</td>
+                <td>GreyArc Ventures LLP</td>
               </tr>
               <tr>
                 <td>Trading As</td>
@@ -193,7 +193,7 @@ export default function PrivacyPolicyPage() {
           <p>
             Grievance Officer
             <br />
-            Vanrao Distributors LLP (GreyArc Consulting)
+            GreyArc Ventures LLP (GreyArc Consulting)
             <br />
             C 202, Block C, Vasundhara Apartment, Smt. Gladys Alvares Road,
             Chitalsar Manpada, Thane, Maharashtra – 400607, India
