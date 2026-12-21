@@ -1,5 +1,8 @@
+import { requireAdmin } from "@/lib/requireAdmin";
 import connectDB from "@/lib/mongoose";
 import Pagedata from "@/app/models/PageSection";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
@@ -12,6 +15,9 @@ export async function GET() {
 }
 
 export async function PUT(req) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const data = await req.json();
     const { _id, ...updateFields } = data;

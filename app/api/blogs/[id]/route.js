@@ -1,7 +1,10 @@
+import { requireAdmin } from "@/lib/requireAdmin";
 import connectDB from "@/lib/mongoose";
 import Blog from "@/app/models/Blog";
 import { decryptId } from "@/lib/encryption";
 import mongoose from "mongoose";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(req) {
   await connectDB();
@@ -40,6 +43,9 @@ export async function GET(req) {
 }
 
 export async function DELETE(req) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   await connectDB();
 
   const url = new URL(req.url);
@@ -75,6 +81,9 @@ export async function DELETE(req) {
 }
 
 export async function PUT(req) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   await connectDB();
   const body = await req.json();
   const url = new URL(req.url);

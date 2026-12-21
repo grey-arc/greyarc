@@ -1,8 +1,12 @@
+import { requireAdmin } from "@/lib/requireAdmin";
 import connectDB from "@/lib/mongoose";
 import Blog from "@/app/models/Blog";
 
 // GET: fetch all active blogs (listing)
 export async function GET() {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   await connectDB();
   const blogs = await Blog.find({
     active: true,
@@ -13,6 +17,9 @@ export async function GET() {
 
 // POST: create or update blog
 export async function POST(req) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   await connectDB();
   const body = await req.json();
 

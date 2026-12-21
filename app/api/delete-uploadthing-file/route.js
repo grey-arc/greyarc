@@ -1,6 +1,12 @@
+import { requireAdmin } from "@/lib/requireAdmin";
 import { NextResponse } from "next/server";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(req) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const { fileUrl } = await req.json();
 
   try {

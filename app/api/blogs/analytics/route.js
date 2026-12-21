@@ -1,7 +1,13 @@
+import { requireAdmin } from "@/lib/requireAdmin";
 import connectDB from "@/lib/mongoose";
 import Blog from "@/app/models/Blog";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   await connectDB();
 
   // Admin Notification - Any blogs created in the last 7 days

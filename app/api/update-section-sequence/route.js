@@ -1,7 +1,13 @@
+import { requireAdmin } from "@/lib/requireAdmin";
 import connectDB from "@/lib/mongoose";
 import PageSection from "@/app/models/PageSection";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(req) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   const { orderedIds } = await req.json();
   await connectDB();
 
@@ -10,7 +16,7 @@ export async function POST(req) {
     updateOne: {
       filter: { _id: id },
       update: { $set: { section_sequence: order + 1 } },
-      upsert: true, // don't create new, just update existing
+      upsert: false, // never create sections from this endpoint
     },
   }));
 

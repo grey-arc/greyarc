@@ -1,9 +1,13 @@
+import { requireAdmin } from "@/lib/requireAdmin";
 import { NextResponse } from "next/server";
 import connectDB from "@/lib/mongoose";
 import DailyVisit from "@/app/models/DailyVisit";
 
 // GET: Fetch visit analytics (used in admin dashboard)
 export async function GET(request) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     await connectDB();
 
