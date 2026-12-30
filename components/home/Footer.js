@@ -80,7 +80,7 @@ export default function Footer() {
               <li><Link href="/contact">Talk to us</Link></li>
               <li><a href={`mailto:${ORG.email}`}>{ORG.email}</a></li>
               <li><a href="tel:+918356914504">+91 83569 14504</a></li>
-              <li>6th Floor, WeWork Zenia<br />Hiranandani Business Park<br />Thane West 400607</li>
+              <li>5th Floor, WeWork Zenia<br />Hiranandani Business Park<br />Thane West 400607</li>
               <li><a href={ORG.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
             </ul>
           </div>
