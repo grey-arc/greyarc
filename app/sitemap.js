@@ -1,6 +1,6 @@
 import connectDB from "@/lib/mongoose";
 import Blog from "@/app/models/Blog";
-import { SITE_URL, EXPERTISE_PAGES, MARKET_PAGES, GUIDE_PAGES } from "@/lib/site";
+import { SITE_URL, EXPERTISE_PAGES, MARKET_PAGES, GUIDE_PAGES, CONTENT_UPDATED, DESIGN_UPDATED } from "@/lib/site";
 import { SITUATIONS, CASES, SVC_SLUG } from "@/lib/v2/site";
 
 // Content here comes from the CMS (MongoDB), which changes independently
@@ -9,6 +9,23 @@ import { SITUATIONS, CASES, SVC_SLUG } from "@/lib/v2/site";
 // Cached for an hour to keep DB load reasonable for a low-traffic route.
 export const dynamic = "force-dynamic";
 export const revalidate = 3600;
+
+// Every URL carries a lastmod (Dec 2026: 33 of 48 had none). Pages whose
+// copy changed in the latest content push use CONTENT_UPDATED; the rest
+// use the redesign date.
+const CONTENT_PATHS = new Set([
+  "/",
+  "/blogs",
+  "/field-guides",
+  ...EXPERTISE_PAGES.map((p) => p.href),
+  ...GUIDE_PAGES.map((p) => p.href),
+  ...MARKET_PAGES.map((p) => p.href),
+]);
+const withLastmod = (r) => {
+  if (r.lastModified) return r;
+  const path = r.url.slice(SITE_URL.length) || "/";
+  return { ...r, lastModified: new Date(CONTENT_PATHS.has(path) ? CONTENT_UPDATED : DESIGN_UPDATED) };
+};
 
 export default async function sitemap() {
   await connectDB();
@@ -88,5 +105,5 @@ export default async function sitemap() {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...newServiceRoutes, ...blogRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...newServiceRoutes, ...blogRoutes].map(withLastmod);
 }

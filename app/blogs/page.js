@@ -1,6 +1,7 @@
 import connectDB from "@/lib/mongoose";
 import Blog from "@/app/models/Blog";
 import BlogCard from "@/components/blog/BlogCard";
+import Footer from "@/components/home/Footer";
 
 export const dynamic = "force-dynamic";
 
@@ -39,12 +40,16 @@ export default async function BlogPage() {
   const blogs = await getBlogs();
 
   return (
+    <>
     <div className="min-h-screen bg-gray-100 py-20 px-6 md:px-12">
       {/* Header */}
       <div className="max-w-6xl mx-auto mb-16 text-center mt-10">
         <h1 className="text-4xl md:text-5xl font-semibold text-gray-900 mb-4">
-          Blogs
+          Agrochemical Supply Chain and Operations Blog
         </h1>
+        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          What we see inside crop protection plants, depots and planning teams, written by the people who do the work.
+        </p>
       </div>
 
       {/* Blog Cards */}
@@ -58,5 +63,7 @@ export default async function BlogPage() {
         ))}
       </div>
     </div>
+    <Footer />
+    </>
   );
 }

@@ -5,6 +5,16 @@ import { SERVICES, SVC_SLUG, PH } from "@/lib/v2/site";
 // Site footer (Dec 2026 redesign). Still exported from this path so every
 // page that already renders <Footer /> picks up the new design. Keeps the
 // keyword pages, guide and markets linked from every page for crawlers.
+
+// Service pages that live only in the CMS (not in the redesign's service
+// list). Linked here so every page points to them; before Dec 2026 they
+// were reachable only from the sitemap and a few related-link boxes.
+const MORE_SERVICES = [
+  { href: "/services/logistics", label: "Logistics and distribution" },
+  { href: "/services/warehouse-depot-operations", label: "Depot operations and FEFO" },
+  { href: "/services/export-offshore-market-entry", label: "Export and market entry" },
+  { href: "/services/toll-manufacturing-origination", label: "Toll manufacturing sourcing" },
+];
 export default function Footer() {
   const credits = "Photos from Unsplash: " + Object.values(PH).map((p) => p.by).join(", ") + ".";
   return (
@@ -33,6 +43,11 @@ export default function Footer() {
               {SERVICES.map((s) => (
                 <li key={s.id}>
                   <Link href={`/services/${SVC_SLUG[s.id] || s.id}`}>{s.plain}</Link>
+                </li>
+              ))}
+              {MORE_SERVICES.map((s) => (
+                <li key={s.href}>
+                  <Link href={s.href}>{s.label}</Link>
                 </li>
               ))}
             </ul>

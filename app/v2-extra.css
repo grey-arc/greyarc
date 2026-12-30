@@ -131,3 +131,6 @@
 
 
 .v2 .faq details p a{color:var(--blue); font-weight:600}
+.v2 .post-links{grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px}
+.v2 .post-links li{background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px}
+.v2 .post-links span{margin-top:6px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}

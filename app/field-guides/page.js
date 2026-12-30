@@ -1,6 +1,9 @@
 import Html from "@/components/v2/Html";
 import Footer from "@/components/home/Footer";
 import { insights } from "@/lib/v2/site";
+import LatestPosts from "@/components/seo/LatestPosts";
+
+export const revalidate = 3600;
 
 export const metadata = {
   title: "Field Guides for Agrochemical Supply Chain Teams",
@@ -13,6 +16,7 @@ export default function Page() {
   return (
     <>
       <Html html={insights()} />
+      <LatestPosts heading="Longer reads" />
       <Footer />
     </>
   );

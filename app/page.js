@@ -2,6 +2,10 @@ import Html from "@/components/v2/Html";
 import Footer from "@/components/home/Footer";
 import { home, HOME_FAQ } from "@/lib/v2/site";
 import { SITE_URL } from "@/lib/site";
+import LatestPosts from "@/components/seo/LatestPosts";
+
+// Blog list below is read from the CMS; refresh it hourly.
+export const revalidate = 3600;
 
 export const metadata = {
   title: { absolute: "Agrochemical Consultants India | Crop Protection Consulting – GreyArc" },
@@ -26,6 +30,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <Html html={home()} />
+      <LatestPosts tint heading="Reading from the field" />
       <Footer />
     </>
   );
